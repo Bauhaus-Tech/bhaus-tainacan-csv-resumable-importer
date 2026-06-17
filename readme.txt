@@ -1,5 +1,5 @@
-=== CSV Resumable Importer for Tainacan ===
-Contributors: marvila
+=== Bhaus Tainacan CSV Resumable Importer ===
+Contributors: bauhaustech, marvila
 Tags: tainacan, csv, importer, attachments, background-process
 Requires at least: 5.9
 Tested up to: 6.9
@@ -47,7 +47,7 @@ Because this plugin **cannot modify Tainacan core**:
 == Installation ==
 
 1. Upload the `bhaus-tainacan-csv-resumable-importer` folder to `/wp-content/plugins/`, or install the ZIP via **Plugins → Add New → Upload Plugin**.
-2. Activate **CSV Resumable Importer for Tainacan** in **Plugins**.
+2. Activate **Bhaus Tainacan CSV Resumable Importer** in **Plugins**.
 3. Requires the **Tainacan** plugin to be installed and active.
 4. In **Tainacan → Importers**, choose **"CSV (resumable attachments)"** instead of the default CSV importer.
 

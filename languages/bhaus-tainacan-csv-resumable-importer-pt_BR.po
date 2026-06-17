@@ -2,10 +2,10 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CSV Resumable Importer for Tainacan 1.0.0\n"
+"Project-Id-Version: Bhaus Tainacan CSV Resumable Importer 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bhaus-tainacan-"
 "csv-resumable-importer\n"
-"POT-Creation-Date: 2026-06-17T11:51:38+00:00\n"
+"POT-Creation-Date: 2026-06-17T19:47:44+00:00\n"
 "PO-Revision-Date: 2026-06-17T11:43:54+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: bhaus-tainacan-csv-resumable-importer.php
-msgid "CSV Resumable Importer for Tainacan"
+msgid "Bhaus Tainacan CSV Resumable Importer"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -61,9 +61,8 @@ msgstr ""
 "Importa itens de um arquivo CSV, processando os anexos um a um para que "
 "itens com muitos arquivos não excedam o limite de tempo de execução."
 
-#: bhaus-tainacan-csv-resumable-importer.php:79
-msgid ""
-"“CSV Resumable Importer for Tainacan” requires the Tainacan plugin to be "
-"active."
-msgstr ""
-"O “CSV Resumable Importer for Tainacan” requer o plugin Tainacan ativo."
+#. translators: %s: this plugin's display name.
+#: bhaus-tainacan-csv-resumable-importer.php:81
+#, php-format
+msgid "“%s” requires the Tainacan plugin to be active."
+msgstr "O “%s” requer o plugin Tainacan ativo."
