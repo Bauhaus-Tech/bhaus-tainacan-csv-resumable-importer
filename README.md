@@ -52,7 +52,7 @@ recriar o item.
 
 ## Instalação
 
-1. Copie a pasta `bhaus_tainacan_csv_resumable_importer/` para
+1. Copie a pasta `bhaus-tainacan-csv-resumable-importer/` para
    `wp-content/plugins/` (ou instale o `.zip` por **Plugins → Adicionar novo →
    Enviar plugin**).
 2. Ative **Bhaus Tainacan CSV Resumable Importer** em **Plugins**.
