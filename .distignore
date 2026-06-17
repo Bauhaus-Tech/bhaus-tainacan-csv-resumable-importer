@@ -3,6 +3,8 @@
 # Os arquivos compilados de tradução (.mo/.l10n.php) e o .pot/.po são mantidos.
 
 /.git
+/.github
 /.gitignore
 /.distignore
+/.wordpress-org
 /README.md
