@@ -130,8 +130,13 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 	/**
 	 * Processa exatamente um anexo pendente.
 	 *
-	 * Remove o anexo da fila e persiste a fila reduzida ANTES de importar, de modo
-	 * que uma falha não cause reimportação do mesmo arquivo dentro do checkpoint.
+	 * Remove o anexo da fila e atualiza o transient antes de importar. Combinado ao
+	 * checkpoint de ~20s do núcleo (único momento em que o estado é gravado no banco),
+	 * isso REDUZ a janela de reimportação em caso de falha, mas não a elimina: como a
+	 * persistência só vai ao banco no limite de tempo do laço handle(), um fatal entre
+	 * a importação e o próximo checkpoint pode reprocessar o que foi feito desde o
+	 * último checkpoint (ver "Limitações conhecidas" no README). A eliminação completa
+	 * exigiria um checkpoint por iteração no Background_Importer do núcleo.
 	 *
 	 * @return bool true quando não restam anexos pendentes (pode avançar de item).
 	 */
@@ -194,11 +199,14 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 			return;
 		}
 
+		// Mesma semântica de descarte do núcleo (handle_attachment usa empty()):
+		// valores vazios — e, por consistência com o stock, a string "0" — são
+		// ignorados. Sem trim, igual ao núcleo.
 		$attachments = array_values(
 			array_filter(
 				explode( $this->get_option( 'multivalued_delimiter' ), $values[ $attachment_index ] ),
 				function ( $a ) {
-					return '' !== trim( (string) $a );
+					return ! empty( $a );
 				}
 			)
 		);
@@ -226,10 +234,12 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 	 * @param Entities\Item $item       Item ao qual anexar.
 	 */
 	private function bhaus_import_single_attachment( $attachment, $item ) {
-		$attachment = (string) $attachment;
-		if ( '' === trim( $attachment ) ) {
+		// Guarda redundante (a fila já filtra vazios), mas com a mesma semântica
+		// empty() do núcleo.
+		if ( empty( $attachment ) ) {
 			return;
 		}
+		$attachment = (string) $attachment;
 
 		$media      = \Tainacan\Media::get_instance();
 		$items_repo = \Tainacan\Repositories\Items::get_instance();
@@ -295,16 +305,19 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 			return false;
 		}
 
-		fseek( $handle, (int) $this->get_transient( 'csv_last_pointer' ) );
+		try {
+			fseek( $handle, (int) $this->get_transient( 'csv_last_pointer' ) );
 
-		$enclosure = $this->get_option( 'enclosure' );
-		if ( $enclosure && strlen( $enclosure ) > 0 ) {
-			$values = $this->bhaus_read_enclosed_line( $handle );
-		} else {
-			$values = fgetcsv( $handle, 0, $this->get_option( 'delimiter' ) );
+			$enclosure = $this->get_option( 'enclosure' );
+			if ( $enclosure && strlen( $enclosure ) > 0 ) {
+				$values = $this->bhaus_read_enclosed_line( $handle );
+			} else {
+				$values = fgetcsv( $handle, 0, $this->get_option( 'delimiter' ) );
+			}
+		} finally {
+			fclose( $handle );
 		}
 
-		fclose( $handle );
 		return $values;
 	}
 
