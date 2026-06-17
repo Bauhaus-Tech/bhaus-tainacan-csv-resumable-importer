@@ -1,5 +1,8 @@
 # WordPress.org assets
 
+> **The `icon-*.png` and `banner-*.png` files here are placeholders.** Replace
+> them with the final artwork, keeping the exact same file names and sizes.
+
 Drop the WordPress.org plugin directory assets here. They are pushed to the SVN
 `/assets` folder by the GitHub Actions workflows (`deploy.yml` and
 `wordpress-org-assets.yml`) — they do **not** ship inside the plugin zip.
