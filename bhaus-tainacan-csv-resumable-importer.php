@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name:       CSV Resumable Importer for Tainacan
- * Plugin URI:        https://bauhaustech.com.br/
+ * Plugin URI:        https://bauhaustech.com/
  * Description:       Adds a Tainacan CSV importer that processes attachments (special_attachments) one per background iteration instead of all at once. Prevents PHP max_execution_time fatals on items with many attachments and the resulting import restart/duplication. Does not modify Tainacan core. Independent add-on, not affiliated with the Tainacan project.
  * Version:           1.0.0
  * Requires at least: 5.9
  * Tested up to:      6.9
  * Requires PHP:      7.4
  * Author:            Bauhaus Tech
- * Author URI:        https://bauhaustech.com.br/
+ * Author URI:        https://bauhaustech.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       bhaus-tainacan-csv-resumable-importer
