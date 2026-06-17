@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Dependências / builds (não usadas hoje, mas reservadas)
+node_modules/
+vendor/
+
+# Artefatos
+*.zip
+*.log
