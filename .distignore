@@ -1,0 +1,8 @@
+# Arquivos que NÃO devem ir no ZIP de distribuição do WordPress.org.
+# O readme.txt é a fonte canônica no diretório; o README.md é só para o GitHub.
+# Os arquivos compilados de tradução (.mo/.l10n.php) e o .pot/.po são mantidos.
+
+/.git
+/.gitignore
+/.distignore
+/README.md
