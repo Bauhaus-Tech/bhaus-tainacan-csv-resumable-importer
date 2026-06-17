@@ -1,7 +1,9 @@
-# Bhaus Tainacan CSV Resumable Importer
+# CSV Resumable Importer for Tainacan
 
-> Slug / pasta: `bhaus-tainacan-csv-resumable-importer`. Add-on independente da
-> **Bauhaus Tech**, sem afiliação com o projeto Tainacan.
+> Slug no WordPress.org: `csv-resumable-importer-for-tainacan` (= text domain).
+> Repositório/pasta de dev e arquivo principal usam o nome curto interno
+> `bhaus-tainacan-csv-resumable-importer`. Add-on independente da **Bauhaus
+> Tech**, sem afiliação com o projeto Tainacan.
 
 Plugin WordPress da **Bauhaus Tech** que adiciona ao [Tainacan](https://tainacan.org/)
 um importador CSV cujo processamento de anexos é **resumível**: os arquivos da
@@ -55,10 +57,10 @@ recriar o item.
 
 ## Instalação
 
-1. Copie a pasta `bhaus-tainacan-csv-resumable-importer/` para
-   `wp-content/plugins/` (ou instale o `.zip` por **Plugins → Adicionar novo →
-   Enviar plugin**).
-2. Ative **Bhaus Tainacan CSV Resumable Importer** em **Plugins**.
+1. Instale via **Plugins → Adicionar novo → Enviar plugin** (recomendado), ou
+   copie os arquivos do plugin para uma pasta
+   `csv-resumable-importer-for-tainacan/` em `wp-content/plugins/`.
+2. Ative **CSV Resumable Importer for Tainacan** em **Plugins**.
 3. Requer o plugin **Tainacan** ativo.
 
 ## Uso

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Bhaus Tainacan CSV Resumable Importer
+ * Plugin Name:       CSV Resumable Importer for Tainacan
  * Plugin URI:        https://bauhaustech.com/
  * Description:       Adds a Tainacan CSV importer that processes attachments (special_attachments) one per background iteration instead of all at once. Prevents PHP max_execution_time fatals on items with many attachments and the resulting import restart/duplication. Does not modify Tainacan core. Independent add-on, not affiliated with the Tainacan project.
  * Version:           1.0.0
@@ -11,7 +11,7 @@
  * Author URI:        https://bauhaustech.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       bhaus-tainacan-csv-resumable-importer
+ * Text Domain:       csv-resumable-importer-for-tainacan
  * Domain Path:       /languages
  * Requires Plugins:  tainacan
  *
@@ -54,8 +54,8 @@ add_action(
 		}
 		\Tainacan\Importer_Handler::get_instance()->register_importer(
 			array(
-				'name'              => __( 'CSV (resumable attachments)', 'bhaus-tainacan-csv-resumable-importer' ),
-				'description'       => __( 'Imports items from a CSV file, processing attachments one at a time so items with many files do not exceed the execution time limit.', 'bhaus-tainacan-csv-resumable-importer' ),
+				'name'              => __( 'CSV (resumable attachments)', 'csv-resumable-importer-for-tainacan' ),
+				'description'       => __( 'Imports items from a CSV file, processing attachments one at a time so items with many files do not exceed the execution time limit.', 'csv-resumable-importer-for-tainacan' ),
 				'slug'              => SLUG,
 				'class_name'        => '\\' . __NAMESPACE__ . '\\CSV_Resumable',
 				'manual_collection' => true,
@@ -78,8 +78,8 @@ add_action(
 			'<div class="notice notice-warning"><p>%s</p></div>',
 			sprintf(
 				/* translators: %s: this plugin's display name. */
-				esc_html__( '“%s” requires the Tainacan plugin to be active.', 'bhaus-tainacan-csv-resumable-importer' ),
-				'Bhaus Tainacan CSV Resumable Importer'
+				esc_html__( '“%s” requires the Tainacan plugin to be active.', 'csv-resumable-importer-for-tainacan' ),
+				'CSV Resumable Importer for Tainacan'
 			)
 		);
 	}

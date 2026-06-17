@@ -26,5 +26,5 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
-          SLUG: bhaus-tainacan-csv-resumable-importer
+          SLUG: csv-resumable-importer-for-tainacan
           ASSETS_DIR: .wordpress-org
