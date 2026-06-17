@@ -1,16 +1,18 @@
 <?php
 /**
- * Plugin Name:       Bhaus Tainacan CSV Resumable Importer
+ * Plugin Name:       CSV Resumable Importer for Tainacan
  * Plugin URI:        https://bauhaustech.com.br/
- * Description:       Adiciona ao Tainacan um importador CSV que processa os anexos (special_attachments) um por iteração do processo em segundo plano, em vez de todos de uma vez. Evita estourar o max_execution_time do PHP em itens com muitos anexos e a consequente reinicialização/duplicação da importação. Não modifica o núcleo do Tainacan.
+ * Description:       Adds a Tainacan CSV importer that processes attachments (special_attachments) one per background iteration instead of all at once. Prevents PHP max_execution_time fatals on items with many attachments and the resulting import restart/duplication. Does not modify Tainacan core. Independent add-on, not affiliated with the Tainacan project.
  * Version:           1.0.0
  * Requires at least: 5.9
+ * Tested up to:      6.9
  * Requires PHP:      7.4
  * Author:            Bauhaus Tech
  * Author URI:        https://bauhaustech.com.br/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       bhaus-tainacan-csv-resumable-importer
+ * Domain Path:       /languages
  * Requires Plugins:  tainacan
  *
  * @package Bhaus\Tainacan
@@ -23,12 +25,12 @@ defined( 'ABSPATH' ) || exit;
 const SLUG = 'bhaus_csv_resumable';
 
 /**
- * Lazy autoload da subclasse.
+ * Lazy autoload of the subclass.
  *
- * A subclasse estende \Tainacan\Importer\CSV, que só existe quando o Tainacan
- * está carregado. Carregamos o arquivo apenas quando a classe é realmente
- * referenciada (no momento do registro/instanciação do importador), garantindo
- * que a classe-pai já esteja disponível via autoloader do Tainacan.
+ * The subclass extends \Tainacan\Importer\CSV, which only exists once Tainacan
+ * is loaded. We load the file only when the class is actually referenced (at
+ * importer registration/instantiation time), ensuring the parent class is
+ * already available through Tainacan's autoloader.
  */
 spl_autoload_register(
 	function ( $class ) {
@@ -39,10 +41,10 @@ spl_autoload_register(
 );
 
 /**
- * Registra o importador no Tainacan.
+ * Registers the importer in Tainacan.
  *
- * O class_name precisa começar com barra invertida porque o Importer_Handler
- * casa o objeto com a definição via '\\' . get_class($object).
+ * The class_name must start with a backslash because Importer_Handler matches
+ * the object against the definition via '\\' . get_class($object).
  */
 add_action(
 	'tainacan-register-importers',
@@ -52,8 +54,8 @@ add_action(
 		}
 		\Tainacan\Importer_Handler::get_instance()->register_importer(
 			array(
-				'name'              => __( 'CSV (anexos resumíveis)', 'bhaus-tainacan-csv-resumable-importer' ),
-				'description'       => __( 'Importa itens de um CSV processando os anexos um a um, sem estourar o tempo de execução em itens com muitos arquivos.', 'bhaus-tainacan-csv-resumable-importer' ),
+				'name'              => __( 'CSV (resumable attachments)', 'bhaus-tainacan-csv-resumable-importer' ),
+				'description'       => __( 'Imports items from a CSV file, processing attachments one at a time so items with many files do not exceed the execution time limit.', 'bhaus-tainacan-csv-resumable-importer' ),
 				'slug'              => SLUG,
 				'class_name'        => '\\' . __NAMESPACE__ . '\\CSV_Resumable',
 				'manual_collection' => true,
@@ -64,7 +66,7 @@ add_action(
 );
 
 /**
- * Aviso no admin caso o Tainacan não esteja ativo.
+ * Admin notice shown when Tainacan is not active.
  */
 add_action(
 	'admin_notices',
@@ -74,7 +76,7 @@ add_action(
 		}
 		printf(
 			'<div class="notice notice-warning"><p>%s</p></div>',
-			esc_html__( 'Bhaus Tainacan CSV Resumable Importer requer o plugin Tainacan ativo.', 'bhaus-tainacan-csv-resumable-importer' )
+			esc_html__( '“CSV Resumable Importer for Tainacan” requires the Tainacan plugin to be active.', 'bhaus-tainacan-csv-resumable-importer' )
 		);
 	}
 );
