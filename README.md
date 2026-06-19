@@ -103,6 +103,18 @@ possível alterar o núcleo.
 - Estado mantido em transients próprios (`bhaus_pending_attachments`,
   `bhaus_pending_item_id`) para não colidir com o núcleo.
 
+## Desenvolvimento
+
+```bash
+bin/plugin-check.sh   # WordPress Plugin Check (PCP) oficial, via Docker
+bin/build-zip.sh      # gera o zip distribuível
+```
+
+O mesmo Plugin Check roda automaticamente em todo push/PR e como gate antes de
+publicar no WordPress.org. Veja **[docs/plugin-check.md](docs/plugin-check.md)**
+para rodar manualmente (inclusive contra o seu WordPress local) e para ler/corrigir
+os resultados.
+
 ## Licença
 
 GPL-3.0-or-later. Tainacan é GPLv3; este plugin o estende e segue a mesma licença.

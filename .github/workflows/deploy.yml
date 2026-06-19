@@ -19,8 +19,15 @@ on:
     types: [published]
 
 jobs:
+  # Gate: run the official Plugin Check before publishing. If it fails, the
+  # deploy job below is skipped and nothing ships to WordPress.org.
+  plugin-check:
+    name: Plugin Check (PCP) gate
+    uses: ./.github/workflows/plugin-check.yml
+
   deploy:
     name: Deploy to WordPress.org SVN
+    needs: plugin-check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

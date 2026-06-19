@@ -299,6 +299,7 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 			return false;
 		}
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming read: we fseek() to a saved byte pointer and read a single CSV line; WP_Filesystem has no seek/streaming API.
 		$handle = fopen( $this->tmp_file, 'r' );
 		if ( false === $handle ) {
 			$this->add_error_log( 'Erro ao abrir o arquivo CSV' );
@@ -315,6 +316,7 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 				$values = fgetcsv( $handle, 0, $this->get_option( 'delimiter' ) );
 			}
 		} finally {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closes the streaming CSV handle opened above.
 			fclose( $handle );
 		}
 
