@@ -274,14 +274,21 @@ class CSV_Resumable extends \Tainacan\Importer\CSV {
 	 */
 	private function bhaus_delete_previous_attachments( $item_id, $item_document ) {
 		$args = array(
-			'post_parent'  => $item_id,
-			'post_type'    => 'attachment',
-			'post_status'  => 'any',
-			'post__not_in' => array_filter( array( $item_document ) ),
+			'post_parent'    => $item_id,
+			'post_type'      => 'attachment',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
 		);
 		$query       = new \WP_Query();
 		$attachments = $query->query( $args );
+		$item_document = (int) $item_document;
 		foreach ( $attachments as $att ) {
+			// Preserva o documento atual. Excluímos em PHP em vez de post__not_in
+			// (que o WordPressVIPMinimum sinaliza como NOT IN lento no SQL); o
+			// escopo é pequeno — apenas os anexos deste item.
+			if ( (int) $att->ID === $item_document ) {
+				continue;
+			}
 			$this->add_log( 'Removendo anexo [' . $att->ID . '] ' . $att->post_title );
 			wp_delete_attachment( $att->ID, true );
 		}

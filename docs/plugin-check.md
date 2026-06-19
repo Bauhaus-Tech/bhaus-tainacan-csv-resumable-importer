@@ -146,10 +146,10 @@ Situações comuns neste plugin:
   > `WordPress.WP.AlternativeFunctions.file_system_operations_fopen`). Um código
   > divergente silenciosamente não suprime o erro.
 
-- **`post__not_in` (WordPressVIPMinimum)** — é um `WARNING` de performance
-  específico do VIP, não um requisito do WordPress.org. Aqui o uso é limitado
-  (excluir o documento atual ao remover anexos anteriores, escopo pequeno por item),
-  então é aceitável deixar como está.
+- **`post__not_in` (WordPressVIPMinimum)** — `WARNING` de performance (vira um
+  `NOT IN` lento no SQL). Era advisory (não bloqueante), mas foi eliminado: em
+  `bhaus_delete_previous_attachments()` o documento atual passou a ser excluído
+  **em PHP** dentro do loop, em vez de via `post__not_in`.
 
 - **`outdated_tested_upto_header`** — o `Tested up to:` do `readme.txt` está atrás
   da versão atual do WordPress. Faça o bump (e idealmente um smoke-test naquela
