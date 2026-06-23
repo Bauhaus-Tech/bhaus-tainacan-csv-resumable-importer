@@ -1,13 +1,13 @@
 name: Deploy to WordPress.org
 
-# Publishes the plugin to the WordPress.org SVN repository whenever a GitHub
-# Release is published. The release tag should match the plugin version and the
-# "Stable tag" in readme.txt (e.g. tag "1.0.0" -> Stable tag: 1.0.0).
+# Publishes the plugin to the WordPress.org SVN repository on every push to
+# main. The 10up action always syncs /trunk; it only creates a new SVN tag
+# (and updates "Stable tag") when the version in the plugin header changes.
 #
 # Prerequisites (one-time):
 #   1. The plugin must be approved and hosted on WordPress.org (the SVN repo
 #      https://plugins.svn.wordpress.org/<slug>/ must exist).
-#   2. Add repository secrets:
+#   2. Add repository secrets (Settings → Secrets and variables → Actions):
 #        WPORG_SVN_USERNAME  - your WordPress.org username
 #        WPORG_SVN_PASSWORD  - your WordPress.org account password
 #
@@ -15,8 +15,9 @@ name: Deploy to WordPress.org
 # Banners/icons/screenshots live in .wordpress-org/ and go to SVN /assets.
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   # Gate: run the official Plugin Check before publishing. If it fails, the
@@ -44,7 +45,9 @@ jobs:
           SLUG: csv-resumable-importer-for-tainacan
           ASSETS_DIR: .wordpress-org
 
-      - name: Attach the built zip to the GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Upload built zip as artifact
+        uses: actions/upload-artifact@v4
         with:
-          files: ${{ steps.deploy.outputs.zip-path }}
+          name: plugin-zip
+          path: ${{ steps.deploy.outputs.zip-path }}
+          retention-days: 30

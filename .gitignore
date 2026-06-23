@@ -13,3 +13,6 @@ vendor/
 /build/
 *.zip
 *.log
+
+# Credenciais locais de SVN (nunca commitar)
+.env.svn
