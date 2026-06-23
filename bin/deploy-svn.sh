@@ -63,7 +63,7 @@ if [[ -d "${REPO_ROOT}/.wordpress-org" ]]; then
 fi
 
 # ── detect version ────────────────────────────────────────────────────────────
-PLUGIN_VERSION=$(grep -m1 "^Version:" "${BUILD_DIR}/"*.php | awk '{print $2}' | tr -d '\r')
+PLUGIN_VERSION=$(grep -m1 "Version:" "${BUILD_DIR}/"*.php | awk '{print $NF}' | tr -d '\r')
 echo ">>> Plugin version: ${PLUGIN_VERSION}"
 
 # ── svn add/remove ───────────────────────────────────────────────────────────
