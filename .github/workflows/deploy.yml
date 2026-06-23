@@ -34,6 +34,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Read plugin version
+        id: version
+        run: |
+          VERSION=$(grep -m1 "^Version:" bhaus-tainacan-csv-resumable-importer.php | awk '{print $2}' | tr -d '\r\n')
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: WordPress Plugin Deploy
         id: deploy
         uses: 10up/action-wordpress-plugin-deploy@stable
@@ -44,6 +50,7 @@ jobs:
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
           SLUG: csv-resumable-importer-for-tainacan
           ASSETS_DIR: .wordpress-org
+          VERSION: ${{ steps.version.outputs.version }}
 
       - name: Upload built zip as artifact
         uses: actions/upload-artifact@v4
