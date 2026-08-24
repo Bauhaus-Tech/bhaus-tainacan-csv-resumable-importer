@@ -2,9 +2,9 @@
 Contributors: bauhaustech, marvila
 Tags: tainacan, csv, importer, attachments, background-process
 Requires at least: 5.9
-Tested up to: 7.0
-Requires PHP: 7.4
-Stable tag: 1.0.0
+Tested up to: 7.1
+Requires PHP: 8.2
+Stable tag: 1.1.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
