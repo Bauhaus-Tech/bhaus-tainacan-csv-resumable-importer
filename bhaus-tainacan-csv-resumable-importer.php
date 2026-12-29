@@ -4,7 +4,6 @@
  * Description:       Adds a Tainacan CSV importer that processes attachments (special_attachments) one per background iteration instead of all at once. Prevents PHP max_execution_time fatals on items with many attachments and the resulting import restart/duplication. Does not modify Tainacan core. Independent add-on, not affiliated with the Tainacan project.
  * Version:           1.1.1
  * Requires at least: 5.9
- * Tested up to:      7.2
  * Requires PHP:      8.2
  * Author:            Bauhaus Tech
  * Author URI:        https://bauhaustech.com/
