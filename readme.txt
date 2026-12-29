@@ -2,9 +2,9 @@
 Contributors: bauhaustech, marvila
 Tags: tainacan, csv, importer, attachments, background-process
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -70,6 +70,12 @@ No. It is an independent add-on by Bauhaus Tech, not affiliated with the Tainaca
 It removes the real-world cause (a single item importing many attachments in one uninterruptible call). See "Known limitations" for the residual edge cases that would require a core change.
 
 == Changelog ==
+
+= 1.1.1 =
+* Tested up to WordPress 7.2.
+
+= 1.1.0 =
+* Compatibility update: tested up to WordPress 7.1, requires PHP 8.2.
 
 = 1.0.0 =
 * Initial release. Resumable CSV importer that processes `special_attachments` one per background iteration.
